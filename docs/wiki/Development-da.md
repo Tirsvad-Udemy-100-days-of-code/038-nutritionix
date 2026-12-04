@@ -24,12 +24,12 @@ Kilden bruger Doxygen-kommandoer (`@file`, `@brief`, `@param`, `@return`, `@thro
 
 ## Workflows
 
-Filerne i `.gitea/workflows/` kalder de fælles workflows fra `TirSystem/git-workflows`:
+Workflowet i `.gitea/workflows/` og git-værtens scopede CI:
 
 | Workflow | Hvornår | Hvad det gør |
 | --- | --- | --- |
-| `ci.yml` | pull request, push til `main` | ruff og mypy (fælles), pytest med dækning, kodemetrik-badges på `main` |
-| `english-comments.yml` | pull request | fejler, når en ny kommentar ikke er på engelsk |
+| `ci.yml` | pull request, push til `main` | pytest med dækning |
+| `CI` (scoped, git-værten) | pull request | melder en ny kommentar, der ikke er på engelsk, uden at fejle |
 
 ## Arbejdsmetode
 

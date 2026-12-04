@@ -118,7 +118,7 @@ With the virtual environment active:
 python -m pytest
 ```
 
-Add `--cov` for the coverage report. The quality checks that the pull requests run are:
+Add `--cov` for the coverage report. Run these quality checks before a pull request:
 
 ```bash
 python -m ruff check .
@@ -158,7 +158,7 @@ The documents a newcomer needs, in reading order.
 
 ### CI secrets
 
-The workflows in `.gitea/workflows/` (`ci.yml` and `english-comments.yml`) call the shared workflows of `TirSystem/git-workflows`. They need no secret of the project. The project has no workflow of its own that publishes the wiki: the pages in `docs/wiki/` are published by the shared workflows of the git host. Enable the wiki in the repository settings.
+The workflow `.gitea/workflows/ci.yml` runs the tests; the scoped CI of the git host checks the workflow files and that new comments are English (settings: `.english-comments-exclude` and `.english-comments-words`). They need no secret of the project. The project has no workflow of its own that publishes the wiki: the pages in `docs/wiki/` are published by the shared workflows of the git host. Enable the wiki in the repository settings.
 
 ---
 

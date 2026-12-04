@@ -1,0 +1,4 @@
+# Words that the English comments check never judges, one per line.
+# Read by: the job english-comments of the scoped CI of the git host. Decision: MIL-001.
+nutritionix
+sheety

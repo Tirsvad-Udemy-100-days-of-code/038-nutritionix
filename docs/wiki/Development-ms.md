@@ -24,12 +24,12 @@ Kod sumber menggunakan arahan Doxygen (`@file`, `@brief`, `@param`, `@return`, `
 
 ## Workflow
 
-Fail dalam `.gitea/workflows/` memanggil workflow kongsi daripada `TirSystem/git-workflows`:
+Aliran kerja dalam `.gitea/workflows/` dan CI scoped hos git:
 
 | Workflow | Bila | Fungsinya |
 | --- | --- | --- |
-| `ci.yml` | pull request, push ke `main` | ruff dan mypy (kongsi), pytest dengan liputan, lencana metrik kod pada `main` |
-| `english-comments.yml` | pull request | gagal apabila komen baharu bukan dalam bahasa Inggeris |
+| `ci.yml` | pull request, push ke `main` | pytest dengan liputan |
+| `CI` (scoped, hos git) | pull request | melaporkan komen baharu yang bukan dalam bahasa Inggeris, tanpa gagal |
 
 ## Kaedah kerja
 

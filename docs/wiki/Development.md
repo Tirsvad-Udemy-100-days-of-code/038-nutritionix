@@ -24,12 +24,12 @@ The source uses Doxygen commands (`@file`, `@brief`, `@param`, `@return`, `@thro
 
 ## Workflows
 
-The files in `.gitea/workflows/` call the shared workflows of `TirSystem/git-workflows`:
+The workflow in `.gitea/workflows/` and the scoped CI of the git host:
 
 | Workflow | When | What it does |
 | --- | --- | --- |
-| `ci.yml` | pull request, push to `main` | ruff and mypy (shared), pytest with coverage, code metrics badges on `main` |
-| `english-comments.yml` | pull request | fails when a new comment is not English |
+| `ci.yml` | pull request, push to `main` | pytest with coverage |
+| `CI` (scoped, git host) | pull request | reports a new comment that is not English, without failing |
 
 ## Working method
 
