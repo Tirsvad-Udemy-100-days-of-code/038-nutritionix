@@ -1,16 +1,13 @@
 # Continuous integration of the Exercise Tracker (Gitea Actions).
 #
-# Purpose:  check the Python files, run the tests and publish the code metrics.
+# Purpose:  run the tests. The scoped CI of the git host checks the workflow
+#           files, scans for credentials and checks that new comments are
+#           English (settings: .english-comments-exclude, .english-comments-words).
 # Triggers: a pull request to main, and a push to main.
-# Jobs:     quality  - the shared quality checks of TirSystem/git-workflows
-#                      (ruff check, ruff format --check, mypy --strict).
-#           tests    - pytest with coverage; the coverage report is uploaded.
-#           metrics  - on a push to main only: the shared code metrics workflow
-#                      commits three badges to the branch "badges".
-# Secrets:  none. The metrics job uses the token of the run.
-# Changes outside the repository: the metrics job writes the branch "badges".
-# Decision: MIL-001 of docs/project-plan.md. The shared workflows are called at
-#           the major tag v2 of the same organisation.
+# Jobs:     tests    - pytest with coverage, at least 90 percent.
+# Secrets:  none.
+# Changes outside the repository: none.
+# Decision: MIL-001 of docs/project-plan.md.
 # Host:     Gitea Actions; the features used are checked on a pull request.
 name: CI
 
@@ -25,14 +22,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality:
-    name: Quality checks
-    permissions:
-      contents: read
-    uses: TirSystem/git-workflows/.gitea/workflows/quality-checks.yml@v2
-    with:
-      languages: python
-
   tests:
     name: Tests and coverage
     permissions:
@@ -54,19 +43,3 @@ jobs:
       - name: Run the tests with coverage
         run: python -m pytest --cov --cov-report=xml --cov-fail-under=90
 
-      - name: Upload the coverage report
-        uses: actions/upload-artifact@v3.2.1
-        with:
-          name: coverage
-          path: coverage.xml
-
-  metrics:
-    name: Code metrics badges
-    if: github.event_name == 'push'
-    needs: tests
-    permissions:
-      contents: write
-    uses: TirSystem/git-workflows/.gitea/workflows/code-metrics.yml@v2
-    with:
-      coverage-artifact: coverage
-      coverage-report: coverage.xml

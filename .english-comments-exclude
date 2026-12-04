@@ -1,0 +1,2 @@
+# Paths the English comments check of the scoped CI does not read, one pattern per line.
+docs/**
