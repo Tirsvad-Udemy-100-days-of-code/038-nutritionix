@@ -1,0 +1,2 @@
+Course exercise, not formatted with ruff.
+The scoped CI job python-format (MIL-030, ADR-0024 of TirSystem/git-workflows) skips a repository with this file; delete it to check the formatting there.
